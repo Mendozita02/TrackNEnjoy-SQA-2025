@@ -1,0 +1,30 @@
+name: Auditoria de Calidad (Bot)
+
+# Esto hace que el robot corra cada vez que Andrea suba algo
+on: [push]
+
+jobs:
+  inspeccion-codigo:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. El robot descarga tu código
+      - name: Descargar Repositorio
+        uses: actions/checkout@v3
+
+      # 2. Instala el entorno (Node.js)
+      - name: Instalar Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16
+
+      # 3. Instala las dependencias del proyecto
+      - name: Instalar Librerias
+        run: |
+          cd frontend
+          npm install
+
+      # 4. CORRE LA AUDITORÍA (Aquí es donde el robot grita los errores)
+      - name: Ejecutar Linter (ESLint)
+        run: |
+          cd frontend
+          npm run lint
